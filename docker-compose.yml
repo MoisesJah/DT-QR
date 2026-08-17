@@ -1,0 +1,31 @@
+services:
+  node-api:
+    build: ./node-api
+    environment:
+      PORT: 3000
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+    ports:
+      - "3000:3000"
+
+  go-api:
+    build: ./go-api
+    environment:
+      PORT: 8080
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      API_CLIENT_ID: ${API_CLIENT_ID:-demo-client}
+      API_CLIENT_SECRET: ${API_CLIENT_SECRET:-demo-secret}
+      NODE_API_BASE_URL: http://node-api:3000
+    ports:
+      - "8080:8080"
+    depends_on:
+      - node-api
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_GO_API_URL: http://localhost:8080
+    ports:
+      - "8081:80"
+    depends_on:
+      - go-api
