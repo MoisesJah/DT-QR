@@ -3,11 +3,11 @@
 Dos APIs desacopladas que se comunican por HTTP, protegidas con JWT, más un frontend en React que las consume.
 
 ```
-┌──────────────┐  matriz   ┌─────────────────┐   Q, R    ┌───────────────────┐
+┌──────────────┐  matriz   ┌──────────────────┐   Q, R    ┌───────────────────┐
 │   Frontend   │ ────────► │   go-api (Go)    │ ────────► │  node-api (Nest)  │
 │  React+Vite  │           │  Fiber + JWT     │           │  Express (Nest)   │
 │              │ ◄──────── │  Householder QR  │ ◄──────── │  estadísticas     │
-└──────────────┘  Q,R+stats└─────────────────┘  stats     └───────────────────┘
+└──────────────┘  Q,R+stats└──────────────────┘  stats    └───────────────────┘
 ```
 
 1. El frontend pide un token (`POST /api/v1/auth/token`) y envía la matriz a la API Go.
